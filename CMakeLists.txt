@@ -15,7 +15,9 @@ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${_sse_flags}")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -w -nostdinc")
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -D__DARWIN_UNIX03 -fPIC")
 
-add_definitions(-DHAVE_CONFIG_H -DSQLITE_ENABLE_FTS5)
+# The macOS system library interprets file: URI filenames without SQLITE_OPEN_URI;
+# its PRAGMA compile_options lists USE_URI (https://www.rogerbinns.com/blog/sqlite-configuration.html).
+add_definitions(-DHAVE_CONFIG_H -DSQLITE_ENABLE_FTS5 -DSQLITE_USE_URI=1)
 
 include_directories(${CMAKE_CURRENT_SOURCE_DIR}/)
 
